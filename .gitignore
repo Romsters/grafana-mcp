@@ -1,0 +1,10 @@
+# Never commit a session: it is a live Grafana login.
+sessions/
+session.json
+*.tmp
+*.lock
+browser-profile/
+
+__pycache__/
+*.pyc
+.DS_Store
