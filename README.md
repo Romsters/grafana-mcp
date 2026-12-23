@@ -32,10 +32,10 @@ Times accept unix seconds, RFC 3339, or relative values such as `now-1h`. All ou
 ### 1. Clone the repo
 
 ```sh
-git clone https://github.com/Romsters/grafana-mcp.git ~/dev/grafana-mcp
+git clone https://github.com/Romsters/grafana-mcp.git ~/.local/share/grafana-mcp
 ```
 
-Any folder works. The commands below assume `~/dev/grafana-mcp`.
+`~/.local/share` is the standard place for user-installed tools on macOS and Linux, and the commands below assume it. Any other folder works too: just use the same path in the `claude mcp add` command.
 
 ### 2. Register it with Claude Code
 
@@ -44,7 +44,7 @@ Replace the URL with your Grafana's address, as you see it in the browser:
 ```sh
 claude mcp add grafana --scope user \
   -e GRAFANA_URL=https://grafana.example.com \
-  -- python3 ~/dev/grafana-mcp/grafana_mcp.py
+  -- python3 ~/.local/share/grafana-mcp/grafana_mcp.py
 ```
 
 `--scope user` makes it available in all your projects. Check it with `claude mcp list`.
@@ -53,7 +53,7 @@ claude mcp add grafana --scope user \
 
 ```sh
 CLAUDE=$(ls -d ~/.vscode/extensions/anthropic.claude-code-*-darwin-arm64 | sort -V | tail -1)/resources/native-binary/claude
-"$CLAUDE" mcp add grafana --scope user -e GRAFANA_URL=https://grafana.example.com -- python3 ~/dev/grafana-mcp/grafana_mcp.py
+"$CLAUDE" mcp add grafana --scope user -e GRAFANA_URL=https://grafana.example.com -- python3 ~/.local/share/grafana-mcp/grafana_mcp.py
 ```
 
 On an Intel Mac, use `darwin-x64` instead of `darwin-arm64`. To get a permanent `claude` command, install the CLI: `curl -fsSL https://claude.ai/install.sh | bash`.
@@ -69,7 +69,7 @@ The first time, a browser window opens on the Grafana login page. Log in as you 
 If you'd rather log in before using it:
 
 ```sh
-GRAFANA_URL=https://grafana.example.com python3 ~/dev/grafana-mcp/grafana_mcp.py login
+GRAFANA_URL=https://grafana.example.com python3 ~/.local/share/grafana-mcp/grafana_mcp.py login
 ```
 
 ### Multiple Grafanas
@@ -79,11 +79,11 @@ Register the server once per Grafana, each under its own name:
 ```sh
 claude mcp add grafana-infra --scope user \
   -e GRAFANA_URL=https://grafana-a.example.com \
-  -- python3 ~/dev/grafana-mcp/grafana_mcp.py
+  -- python3 ~/.local/share/grafana-mcp/grafana_mcp.py
 
 claude mcp add grafana-prod --scope user \
   -e GRAFANA_URL=https://grafana-b.example.com \
-  -- python3 ~/dev/grafana-mcp/grafana_mcp.py
+  -- python3 ~/.local/share/grafana-mcp/grafana_mcp.py
 ```
 
 Each name gets its own set of tools, so Claude can tell the instances apart. Pick names that say which Grafana is which.
@@ -96,7 +96,7 @@ Each Grafana keeps its own session, stored under `~/.config/grafana-mcp/sessions
 claude mcp add grafana-other --scope user \
   -e GRAFANA_URL=https://grafana-c.example.com \
   -e GRAFANA_MCP_PROFILE=other \
-  -- python3 ~/dev/grafana-mcp/grafana_mcp.py
+  -- python3 ~/.local/share/grafana-mcp/grafana_mcp.py
 ```
 
 ### Other MCP clients
@@ -108,7 +108,7 @@ Any client that runs local (stdio) MCP servers works the same way. Use `python3`
   "mcpServers": {
     "grafana": {
       "command": "python3",
-      "args": ["/Users/you/dev/grafana-mcp/grafana_mcp.py"],
+      "args": ["/Users/you/.local/share/grafana-mcp/grafana_mcp.py"],
       "env": { "GRAFANA_URL": "https://grafana.example.com" }
     }
   }
@@ -118,7 +118,7 @@ Any client that runs local (stdio) MCP servers works the same way. Use `python3`
 ### Update
 
 ```sh
-git -C ~/dev/grafana-mcp pull
+git -C ~/.local/share/grafana-mcp pull
 ```
 
 Restart your Claude Code session to pick up the new version.
@@ -127,8 +127,8 @@ Restart your Claude Code session to pick up the new version.
 
 ```sh
 claude mcp remove grafana --scope user
-python3 ~/dev/grafana-mcp/grafana_mcp.py logout   # deletes the saved session
-rm -rf ~/.config/grafana-mcp ~/dev/grafana-mcp
+python3 ~/.local/share/grafana-mcp/grafana_mcp.py logout   # deletes the saved session
+rm -rf ~/.config/grafana-mcp ~/.local/share/grafana-mcp
 ```
 
 ## Troubleshooting
@@ -136,7 +136,7 @@ rm -rf ~/.config/grafana-mcp ~/dev/grafana-mcp
 Check the saved session:
 
 ```sh
-GRAFANA_URL=https://grafana.example.com python3 ~/dev/grafana-mcp/grafana_mcp.py status
+GRAFANA_URL=https://grafana.example.com python3 ~/.local/share/grafana-mcp/grafana_mcp.py status
 ```
 
 | Problem | Fix |
