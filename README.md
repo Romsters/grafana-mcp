@@ -2,7 +2,7 @@
 
 An MCP server that lets Claude (or any MCP client) query Grafana **with your own Grafana login**. You don't need a service account token or an API key.
 
-On first use it opens a separate browser window. You log in as usual (SSO or password), and the server takes the Grafana session from that window and closes it. After that it keeps the session alive by itself, the same way the Grafana web page does. You never copy a cookie.
+On first use it opens a separate browser window. You log in as usual (SSO or password), and the server takes the Grafana session from that window and closes it. After that it renews the session by itself: it rotates the cookie while Claude is running, and catches up on the next use after a restart or break. If the session has fully expired, the login window simply opens again. You never copy a cookie.
 
 - Python 3.9+, standard library only. Nothing to install.
 - Read-only: no tool writes to Grafana.
